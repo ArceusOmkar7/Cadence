@@ -1,0 +1,99 @@
+DATASET
+  recording sets: 19 (6 shadow, 13 with ball)
+  real strokes (live-detector windows): 157, idle triggers: 12, extra triggers inside stroke sets: 37
+  strokes per class: forehand_drive 42, backhand_drive 46, smash 24, push 45, none 12
+  total training windows incl. offline jitter copies: 1165
+
+================ MODEL: window ends 160 ms after the detector peak ================
+TRAIN / TEST SPLIT: leave-one-set-out cross-validation (each fold trains on all other sets, tests on the held-out set; no window of a test set is ever seen in training)
+  folds: 19; avg train windows 1104; avg test windows 8.9
+  mean TRAIN accuracy 0.994 | mean TEST accuracy 0.815 (per-fold average)
+  pooled TEST accuracy over all 169 held-out windows: 0.775
+  macro F1 0.738; weighted F1 0.780
+  shadow: test accuracy 0.707 (n=75)
+  ball  : test accuracy 0.830 (n=94)
+
+PER-CLASS (test)
+  class            precision  recall  f1     support
+  forehand_drive   0.66       0.69    0.67   42
+  backhand_drive   0.95       0.91    0.93   46
+  smash            0.88       0.58    0.70   24
+  push             0.82       0.82    0.82   45
+  none             0.45       0.75    0.56   12
+
+CONFUSION MATRIX (rows true, cols predicted)
+                forehand  backhand  smash  push  none
+forehand_drive        29         0      2     6     5
+backhand_drive         2        42      0     1     1
+smash                 10         0     14     0     0
+push                   3         0      0    37     5
+none                   0         2      0     1     9
+
+PER-FOLD
+held_out_set session  train_windows  test_windows  train_acc  test_acc
+    2140-s11  shadow           1062            17      0.992     0.588
+     2140-s3  shadow           1069            16      0.993     1.000
+     2140-s4  shadow           1051            19      0.991     0.474
+     2140-s5  shadow           1058            16      0.993     0.812
+     2140-s6  shadow           1155             3      0.995     0.333
+     2140-s7  shadow           1142             4      0.996     1.000
+    2341-s11    ball           1153             1      0.993     1.000
+    2341-s12    ball           1151             2      0.994     1.000
+    2341-s13    ball           1117             7      0.994     1.000
+    2341-s15    ball           1092             9      0.995     0.556
+    2341-s16    ball           1061            13      0.995     0.923
+    2341-s17    ball           1138             5      0.996     0.800
+     2341-s2    ball           1134             4      0.995     0.750
+     2341-s3    ball           1071             9      0.993     1.000
+     2341-s4    ball           1056            12      0.993     0.583
+     2341-s5    ball           1129             6      0.993     1.000
+     2341-s7    ball           1093            12      0.993     0.917
+     2341-s8    ball           1087            12      0.993     0.750
+     2341-s9    ball           1151             2      0.994     1.000
+
+================ MODEL: window ends 320 ms after the detector peak ================
+TRAIN / TEST SPLIT: leave-one-set-out cross-validation (each fold trains on all other sets, tests on the held-out set; no window of a test set is ever seen in training)
+  folds: 19; avg train windows 1104; avg test windows 8.9
+  mean TRAIN accuracy 0.993 | mean TEST accuracy 0.832 (per-fold average)
+  pooled TEST accuracy over all 169 held-out windows: 0.805
+  macro F1 0.765; weighted F1 0.807
+  shadow: test accuracy 0.760 (n=75)
+  ball  : test accuracy 0.840 (n=94)
+
+PER-CLASS (test)
+  class            precision  recall  f1     support
+  forehand_drive   0.70       0.76    0.73   42
+  backhand_drive   0.93       0.91    0.92   46
+  smash            0.88       0.58    0.70   24
+  push             0.89       0.87    0.88   45
+  none             0.50       0.75    0.60   12
+
+CONFUSION MATRIX (rows true, cols predicted)
+                forehand  backhand  smash  push  none
+forehand_drive        32         1      2     3     4
+backhand_drive         2        42      0     1     1
+smash                 10         0     14     0     0
+push                   2         0      0    39     4
+none                   0         2      0     1     9
+
+PER-FOLD
+held_out_set session  train_windows  test_windows  train_acc  test_acc
+    2140-s11  shadow           1062            17      0.992     0.765
+     2140-s3  shadow           1069            16      0.992     1.000
+     2140-s4  shadow           1051            19      0.991     0.474
+     2140-s5  shadow           1058            16      0.992     0.875
+     2140-s6  shadow           1155             3      0.993     0.333
+     2140-s7  shadow           1142             4      0.993     1.000
+    2341-s11    ball           1153             1      0.993     1.000
+    2341-s12    ball           1151             2      0.992     1.000
+    2341-s13    ball           1117             7      0.993     1.000
+    2341-s15    ball           1092             9      0.995     0.556
+    2341-s16    ball           1061            13      0.995     1.000
+    2341-s17    ball           1138             5      0.994     0.800
+     2341-s2    ball           1134             4      0.993     0.750
+     2341-s3    ball           1071             9      0.993     1.000
+     2341-s4    ball           1056            12      0.992     0.583
+     2341-s5    ball           1129             6      0.993     1.000
+     2341-s7    ball           1093            12      0.992     0.917
+     2341-s8    ball           1087            12      0.992     0.750
+     2341-s9    ball           1151             2      0.993     1.000
